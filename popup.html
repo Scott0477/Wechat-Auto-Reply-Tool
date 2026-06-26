@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <title>直播回复助手</title>
+    <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+<div class="popup">
+    <div class="header">
+        <div>
+            <h1>直播回复助手</h1>
+            <p>视频号公屏问题自动识别</p>
+        </div>
+        <div class="status-dot"></div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">运行状态</div>
+        <div class="status-card">
+            <div class="status-row">
+                <span>插件状态</span>
+                <strong id="pluginStatus">已启用</strong>
+            </div>
+            <div class="status-row">
+                <span>当前模式</span>
+                <strong id="modeText">半自动</strong>
+            </div>
+            <div class="status-row">
+                <span>当前页面</span>
+                <strong id="pageStatus">检测中</strong>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">功能开关</div>
+
+        <label class="switch-row">
+            <div>
+                <strong>显示页面浮窗</strong>
+                <p>在直播后台右侧显示推荐回复面板</p>
+            </div>
+            <input type="checkbox" id="showPanel" checked />
+        </label>
+
+        <label class="switch-row">
+            <div>
+                <strong>允许填入输入框</strong>
+                <p>点击按钮后把话术填入直播回复框</p>
+            </div>
+            <input type="checkbox" id="enableFill" checked />
+        </label>
+
+        <label class="switch-row">
+            <div>
+                <strong>自动发送</strong>
+                <p>识别到低风险问题后，自动填入并点击发送</p>
+            </div>
+            <input type="checkbox" id="enableAutoSend" />
+        </label>
+    </div>
+
+    <div class="section">
+        <div class="section-title">快捷操作</div>
+        <button id="openPanelBtn">显示/隐藏页面浮窗</button>
+        <button id="clearCardsBtn" class="secondary">清空推荐记录</button>
+    </div>
+
+    <div class="footer">
+        自动发送仅对低风险问题生效；售后、投诉、敏感问题仍建议人工处理。
+    </div>
+</div>
+
+<script src="popup.js"></script>
+</body>
+</html>

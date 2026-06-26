@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "视频号直播公屏回复助手",
+  "version": "1.5.0",
+  "description": "监听视频号直播公屏问题，自动推荐回复话术，辅助场控快速回复。",
+  "permissions": [
+    "clipboardWrite",
+    "storage",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://channels.weixin.qq.com/*",
+    "https://res.wx.qq.com/*"
+  ],
+  "action": {
+    "default_title": "直播回复助手",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://channels.weixin.qq.com/*",
+        "https://res.wx.qq.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "style.css"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true,
+      "match_about_blank": true
+    }
+  ]
+}
